@@ -11,6 +11,13 @@ def run(
         deployment_name: str,
         print_request: bool = True,
         print_only_content: bool = False,
+        n: int = 1,
+        temperature: float = 1.0,
+        seed: int = 0,
+        max_tokens: int | None = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        stop: str | list[str] | None = None,
         **kwargs
 ) -> None:
     client = DialClient(
@@ -35,6 +42,13 @@ def run(
             messages=conversation.get_messages(),
             print_request=print_request,
             print_only_content=print_only_content,
+            n = n,
+            temperature=temperature,
+            seed=seed if seed != 0 else None,
+            max_tokens = max_tokens,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
+            stop=stop,
             **kwargs
         )
         conversation.add_message(ai_message)

@@ -10,10 +10,23 @@ from task.app.main import run
 # - claude-3-7-sonnet@20250219
 # - gemini-2.5-pro
 
+# run(
+#     deployment_name='gpt-4o',
+#     n=2
+# )
+#
+# run(
+#     deployment_name='claude-3-5-haiku@20241022',
+#     print_request=True,
+#     print_only_content=False,
+#     n=3
+# )
+
 run(
-    # TODO:
-    #  1. Provide `deployment_name` with model from the list above👆
-    #  2. Use `n` parameter with value in range from 1 to 5!
+    deployment_name='gemini-2.5-pro',
+    print_request=True,
+    print_only_content=True,
+    n=4
 )
 
 # Pay attention to the number of choices in the response!
